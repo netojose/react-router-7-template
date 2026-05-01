@@ -1,0 +1,15 @@
+# SO generates files
+.DS_Store
+
+# Node modules
+/node_modules/
+
+# React Router
+/.react-router/
+/build/
+
+# Kubb generated files
+/app/gen
+
+# Env files
+*.local

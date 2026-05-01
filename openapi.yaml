@@ -1,0 +1,1188 @@
+openapi: 3.0.0
+paths:
+  /admins/promoters:
+    post:
+      description: Associate user as promoter
+      operationId: adminAssociatePromoter
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssociateViaEmailRequestDto'
+      responses:
+        '204':
+          description: ''
+        '401':
+          description: Unauthorized
+      security:
+        - JWT: []
+      summary: admin
+      tags:
+        - Admin
+  /events:
+    get:
+      operationId: eventListEvents
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ListEventsItemResponseDto'
+                  page:
+                    type: number
+                  perPage:
+                    type: number
+                  totalItems:
+                    type: number
+                  totalPages:
+                    type: number
+      tags:
+        - Event
+  /events/{eventId}:
+    get:
+      operationId: eventShowEvent
+      parameters:
+        - name: eventId
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventResponseDto'
+      tags:
+        - Event
+  /events/{eventId}/register:
+    post:
+      description: Register authenticated user in an event
+      operationId: eventRegister
+      parameters:
+        - name: eventId
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterEventRequestDto'
+      responses:
+        '204':
+          description: ''
+        '401':
+          description: Unauthorized
+      security:
+        - JWT: []
+      tags:
+        - Event
+  /users/register:
+    post:
+      operationId: userRegister
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequestDto'
+      responses:
+        '201':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponseDto'
+      tags:
+        - User
+  /users/login:
+    post:
+      operationId: userLogin
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequestDto'
+      responses:
+        '201':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponseDto'
+      tags:
+        - User
+  /users/me:
+    get:
+      description: Get current user
+      operationId: userMe
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeResponseDto'
+        '401':
+          description: Unauthorized
+      security:
+        - JWT: []
+      tags:
+        - User
+  /promoters/affiliates:
+    post:
+      description: Associate user as affiliate
+      operationId: promoterAssociateAffiliate
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssociateViaEmailRequestDto'
+      responses:
+        '204':
+          description: ''
+        '401':
+          description: Unauthorized
+      security:
+        - JWT: []
+      summary: promoter
+      tags:
+        - Promoter
+  /promoters/events:
+    post:
+      description: Create a new event
+      operationId: promoterCreate
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateEventRequestDto'
+      responses:
+        '204':
+          description: ''
+        '401':
+          description: Unauthorized
+      security:
+        - JWT: []
+      summary: promoter
+      tags:
+        - Promoter
+    get:
+      operationId: promoterListEvents
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ListEventsItemResponseDto'
+                  page:
+                    type: number
+                  perPage:
+                    type: number
+                  totalItems:
+                    type: number
+                  totalPages:
+                    type: number
+        '401':
+          description: Unauthorized
+      security:
+        - JWT: []
+      summary: promoter
+      tags:
+        - Promoter
+  /promoters/events/{eventId}:
+    get:
+      operationId: promoterShowEvent
+      parameters:
+        - name: eventId
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventResponseDto'
+        '401':
+          description: Unauthorized
+      security:
+        - JWT: []
+      summary: promoter
+      tags:
+        - Promoter
+    put:
+      operationId: promoterEditEvent
+      parameters:
+        - name: eventId
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateEventRequestDto'
+      responses:
+        '204':
+          description: ''
+        '401':
+          description: Unauthorized
+      security:
+        - JWT: []
+      summary: promoter
+      tags:
+        - Promoter
+  /promoters/{eventId}/coupons:
+    post:
+      description: Create a discount coupon for an event
+      operationId: promoterDiscountCoupon
+      parameters:
+        - name: eventId
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateDiscountCouponRequestDto'
+      responses:
+        '204':
+          description: ''
+        '401':
+          description: Unauthorized
+      security:
+        - JWT: []
+      summary: promoter
+      tags:
+        - Promoter
+    get:
+      description: List discount coupons for an event
+      operationId: promoterListDiscountCoupons
+      parameters:
+        - name: eventId
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DiscountCouponResponseDto'
+        '401':
+          description: Unauthorized
+      security:
+        - JWT: []
+      summary: promoter
+      tags:
+        - Promoter
+  /promoters/{eventId}/banner:
+    post:
+      description: Upload a banner for an event
+      operationId: promoterEventBanner
+      parameters:
+        - name: eventId
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EventImageRequestDto'
+      responses:
+        '201':
+          description: ''
+        '401':
+          description: Unauthorized
+      security:
+        - JWT: []
+      summary: promoter
+      tags:
+        - Promoter
+  /promoters/{eventId}/map:
+    post:
+      description: Upload a map for an event
+      operationId: promoterEventMap
+      parameters:
+        - name: eventId
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EventImageRequestDto'
+      responses:
+        '201':
+          description: ''
+        '401':
+          description: Unauthorized
+      security:
+        - JWT: []
+      summary: promoter
+      tags:
+        - Promoter
+  /promoters/{eventId}/regulation:
+    post:
+      description: Upload a regulation for an event
+      operationId: promoterEventRegulation
+      parameters:
+        - name: eventId
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EventRegulationRequestDto'
+      responses:
+        '201':
+          description: ''
+        '401':
+          description: Unauthorized
+      security:
+        - JWT: []
+      summary: promoter
+      tags:
+        - Promoter
+  /promoters/{eventId}/tracks:
+    post:
+      description: Add a track to an event
+      operationId: promoterAddTrack
+      parameters:
+        - name: eventId
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CreateTrackRequestDto'
+      responses:
+        '204':
+          description: ''
+        '401':
+          description: Unauthorized
+      security:
+        - JWT: []
+      summary: promoter
+      tags:
+        - Promoter
+    get:
+      description: List tracks for an event
+      operationId: promoterListEventTracks
+      parameters:
+        - name: eventId
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TrackResponseDto'
+        '401':
+          description: Unauthorized
+      security:
+        - JWT: []
+      summary: promoter
+      tags:
+        - Promoter
+  /promoters/{eventId}/kit-delivery-places:
+    post:
+      description: Add a kit delivery place to an event
+      operationId: promoterAddKitDeliveryPlace
+      parameters:
+        - name: eventId
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateKitDeliveryPlaceRequestDto'
+      responses:
+        '204':
+          description: ''
+        '401':
+          description: Unauthorized
+      security:
+        - JWT: []
+      summary: promoter
+      tags:
+        - Promoter
+    get:
+      description: List kit delivery places for an event
+      operationId: promoterListKitDeliveryPlaces
+      parameters:
+        - name: eventId
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/KitDeliveryPlaceResponseDto'
+        '401':
+          description: Unauthorized
+      security:
+        - JWT: []
+      summary: promoter
+      tags:
+        - Promoter
+  /promoters/batches/{trackId}:
+    post:
+      description: Create a registration batch for a track
+      operationId: promoterAddRegistrationBatch
+      parameters:
+        - name: trackId
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRegistrationBatchRequestDto'
+      responses:
+        '204':
+          description: ''
+        '401':
+          description: Unauthorized
+      security:
+        - JWT: []
+      summary: promoter
+      tags:
+        - Promoter
+    get:
+      description: List registration batches for a track
+      operationId: promoterListRegistrationBatches
+      parameters:
+        - name: trackId
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RegistrationBatchResponseDto'
+        '401':
+          description: Unauthorized
+      security:
+        - JWT: []
+      summary: promoter
+      tags:
+        - Promoter
+  /promoters/checkpoints/{trackId}:
+    post:
+      description: Create a checkpoint for a track
+      operationId: promoterCreateCheckpoint
+      parameters:
+        - name: trackId
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCheckpointRequestDto'
+      responses:
+        '204':
+          description: ''
+        '401':
+          description: Unauthorized
+      security:
+        - JWT: []
+      summary: promoter
+      tags:
+        - Promoter
+  /locations/countries:
+    get:
+      operationId: locationCountries
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CountryResponseDto'
+      tags:
+        - Location
+  /locations/states/{countryId}:
+    get:
+      operationId: locationStates
+      parameters:
+        - name: countryId
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StateResponseDto'
+      tags:
+        - Location
+  /locations/cities/{stateId}:
+    get:
+      operationId: locationCities
+      parameters:
+        - name: stateId
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CityResponseDto'
+      tags:
+        - Location
+info:
+  title: zrun-api documentation
+  description: zrun-api documentation
+  version: 0.0.1
+  contact: {}
+tags: []
+servers: []
+components:
+  securitySchemes:
+    JWT:
+      scheme: bearer
+      bearerFormat: JWT
+      type: http
+  schemas:
+    AssociateViaEmailRequestDto:
+      type: object
+      properties:
+        email:
+          type: string
+          maxLength: 255
+          format: email
+      required:
+        - email
+    ListEventsItemResponseDto:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - DRAFT
+            - PUBLISHED
+            - CANCELED
+        id:
+          type: string
+        slug:
+          type: string
+        type:
+          type: string
+        organizerDisplayName:
+          type: string
+        name:
+          type: string
+        bannerThumb:
+          type: string
+          nullable: true
+        date:
+          type: string
+        isTimeTracked:
+          type: boolean
+        cityName:
+          type: string
+      required:
+        - status
+        - id
+        - slug
+        - type
+        - organizerDisplayName
+        - name
+        - bannerThumb
+        - date
+        - isTimeTracked
+        - cityName
+    EventResponseDto:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - DRAFT
+            - PUBLISHED
+            - CANCELED
+        id:
+          type: string
+        slug:
+          type: string
+        type:
+          type: string
+        organizerDisplayName:
+          type: string
+        name:
+          type: string
+        banner:
+          type: string
+          nullable: true
+        description:
+          type: string
+        date:
+          type: string
+        gathering:
+          type: string
+          nullable: true
+        place:
+          type: string
+        stravaRoute:
+          type: string
+          nullable: true
+        map:
+          type: string
+          nullable: true
+        isTimeTracked:
+          type: boolean
+        regulation:
+          type: string
+          nullable: true
+        cityName:
+          type: string
+        citySlug:
+          type: string
+      required:
+        - status
+        - id
+        - slug
+        - type
+        - organizerDisplayName
+        - name
+        - banner
+        - description
+        - date
+        - gathering
+        - place
+        - stravaRoute
+        - map
+        - isTimeTracked
+        - regulation
+        - cityName
+        - citySlug
+    RegisterEventRequestDto:
+      type: object
+      properties:
+        registrationBatchId:
+          type: string
+        coupon:
+          type: string
+      required:
+        - registrationBatchId
+    RegisterRequestDto:
+      type: object
+      properties:
+        gender:
+          type: string
+          enum:
+            - MALE
+            - FEMALE
+        email:
+          type: string
+          maxLength: 255
+          format: email
+        password:
+          type: string
+          minLength: 8
+          maxLength: 255
+        fullName:
+          type: string
+          maxLength: 150
+        cityId:
+          type: number
+          minimum: 1
+        birthdate:
+          type: string
+      required:
+        - gender
+        - email
+        - password
+        - fullName
+        - cityId
+        - birthdate
+    LoginResponseDto:
+      type: object
+      properties:
+        accessToken:
+          type: string
+      required:
+        - accessToken
+    LoginRequestDto:
+      type: object
+      properties:
+        email:
+          type: string
+          maxLength: 255
+          format: email
+        password:
+          type: string
+          minLength: 8
+          maxLength: 255
+      required:
+        - email
+        - password
+    MeResponseDto:
+      type: object
+      properties:
+        id:
+          type: number
+        email:
+          type: string
+        fullName:
+          type: string
+        birthdate:
+          type: string
+        cityId:
+          type: number
+      required:
+        - id
+        - email
+        - fullName
+        - birthdate
+        - cityId
+    CreateEventRequestDto:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - ROAD_RACE
+            - BIKE_RACE
+            - DIRT_ROAD_RACE
+            - TRAIL_RUNNING
+        cityId:
+          type: number
+          minimum: 1
+        organizerDisplayName:
+          type: string
+          maxLength: 150
+        name:
+          type: string
+          maxLength: 150
+        description:
+          type: string
+        eventDateTime:
+          type: string
+        gatheringDateTime:
+          type: string
+        place:
+          type: string
+        stravaRouteUrl:
+          type: string
+          maxLength: 255
+          format: uri
+        isTimeTracked:
+          type: boolean
+      required:
+        - type
+        - cityId
+        - organizerDisplayName
+        - name
+        - eventDateTime
+        - place
+    UpdateEventRequestDto:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - ROAD_RACE
+            - BIKE_RACE
+            - DIRT_ROAD_RACE
+            - TRAIL_RUNNING
+        cityId:
+          type: number
+          minimum: 1
+        organizerDisplayName:
+          type: string
+          maxLength: 150
+        name:
+          type: string
+          maxLength: 150
+        description:
+          type: string
+        eventDateTime:
+          type: string
+        gatheringDateTime:
+          type: string
+        place:
+          type: string
+        stravaRouteUrl:
+          type: string
+          maxLength: 255
+          format: uri
+        isTimeTracked:
+          type: boolean
+    CreateDiscountCouponRequestDto:
+      type: object
+      properties:
+        trackId:
+          type: string
+        affiliateId:
+          type: string
+        discountValue:
+          type: number
+          minimum: 0.01
+          maximum: 99999999.99
+        isPercentage:
+          type: boolean
+        code:
+          type: string
+          maxLength: 30
+        startDate:
+          format: date-time
+          type: string
+        endDate:
+          format: date-time
+          type: string
+        amount:
+          type: number
+          minimum: 1
+      required:
+        - trackId
+        - discountValue
+        - code
+    DiscountCouponResponseDto:
+      type: object
+      properties:
+        id:
+          type: string
+        trackId:
+          type: string
+        affiliateId:
+          type: string
+          nullable: true
+        code:
+          type: string
+        discountValue:
+          type: number
+        isPercentage:
+          type: boolean
+        startDate:
+          type: string
+          nullable: true
+        endDate:
+          type: string
+          nullable: true
+        amount:
+          type: number
+          nullable: true
+        isEnabled:
+          type: boolean
+      required:
+        - id
+        - trackId
+        - affiliateId
+        - code
+        - discountValue
+        - isPercentage
+        - startDate
+        - endDate
+        - amount
+        - isEnabled
+    EventImageRequestDto:
+      type: object
+      properties:
+        image:
+          type: string
+          format: binary
+      required:
+        - image
+    EventRegulationRequestDto:
+      type: object
+      properties:
+        file:
+          type: string
+          format: binary
+      required:
+        - file
+    CreateTrackRequestDto:
+      type: object
+      properties:
+        kitImage:
+          type: string
+          format: binary
+        name:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+          maxLength: 500
+        kitDescription:
+          type: string
+          maxLength: 200
+        distanceKm:
+          type: number
+          maximum: 999.99
+          minimum: 1
+      required:
+        - kitImage
+        - name
+        - distanceKm
+    CreateKitDeliveryPlaceRequestDto:
+      type: object
+      properties:
+        userId:
+          type: string
+        name:
+          type: string
+          maxLength: 100
+        address:
+          type: string
+          maxLength: 100
+      required:
+        - userId
+        - name
+        - address
+    KitDeliveryPlaceResponseDto:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        address:
+          type: string
+        userId:
+          type: string
+        userName:
+          type: string
+        userEmail:
+          type: string
+      required:
+        - id
+        - name
+        - address
+        - userId
+        - userName
+        - userEmail
+    TrackResponseDto:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        kitDescription:
+          type: string
+          nullable: true
+        kitImage:
+          type: string
+          nullable: true
+        distanceKm:
+          type: number
+      required:
+        - id
+        - name
+        - description
+        - kitDescription
+        - kitImage
+        - distanceKm
+    CreateRegistrationBatchRequestDto:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 50
+        startDate:
+          format: date-time
+          type: string
+        endDate:
+          format: date-time
+          type: string
+        amount:
+          type: number
+          minimum: 1
+        price:
+          type: number
+          minimum: 0
+          maximum: 99999999.99
+      required:
+        - name
+        - price
+    RegistrationBatchResponseDto:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        startDate:
+          type: string
+          nullable: true
+        endDate:
+          type: string
+          nullable: true
+        amount:
+          type: number
+          nullable: true
+        price:
+          type: number
+      required:
+        - id
+        - name
+        - startDate
+        - endDate
+        - amount
+        - price
+    CreateCheckpointRequestDto:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        distanceFromStart:
+          type: number
+          minimum: 0
+          maximum: 999.99
+        staffId:
+          type: string
+      required:
+        - name
+        - distanceFromStart
+    CountryResponseDto:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        abbr:
+          type: string
+        slug:
+          type: string
+      required:
+        - id
+        - name
+        - abbr
+        - slug
+    StateResponseDto:
+      type: object
+      properties:
+        id:
+          type: string
+        countryId:
+          type: string
+        name:
+          type: string
+        abbr:
+          type: string
+        slug:
+          type: string
+      required:
+        - id
+        - countryId
+        - name
+        - abbr
+        - slug
+    CityResponseDto:
+      type: object
+      properties:
+        id:
+          type: string
+        stateId:
+          type: string
+        name:
+          type: string
+        slug:
+          type: string
+      required:
+        - id
+        - stateId
+        - name
+        - slug
